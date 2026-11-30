@@ -82,6 +82,17 @@ usa el archivo indicado por `GOOGLE_SERVICES_JSON` en EAS, o
 FCM V1 en EAS; consultar la sección Firebase al final de este documento.
 Sin esa configuración no se puede validar la recepción push de RF7.
 
+## Versión web para iPhone (app en la pantalla de inicio)
+
+Billo también corre en el navegador y se puede instalar en el iPhone sin App Store:
+
+1. Compilar: `cd mobile && EXPO_PUBLIC_API_URL=https://billo-api-v30t.onrender.com npm run build:web` (genera `mobile/dist`).
+2. Publicar `mobile/dist` como sitio estático (por ejemplo, un *Static Site* de Render con comando de build
+   `cd mobile && npm ci --legacy-peer-deps && npm run build:web` y directorio de publicación `mobile/dist`).
+3. En el iPhone, abrir la URL en Safari → Compartir → **Añadir a pantalla de inicio**.
+
+Limitaciones de la versión web: no hay avisos push, widget ni dictado por voz.
+
 ## APK de entrega (HU-53)
 
 Para preparar las pruebas del APK por USB con ADB, scrcpy y capturas por caso,

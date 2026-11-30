@@ -1,0 +1,28 @@
+// Prepara la versión web de Billo (dist/) para instalarla en el iPhone como app:
+// agrega el manifiesto, el ícono de pantalla de inicio y el modo de pantalla completa.
+// Uso: npm run build:web  (después de `expo export -p web`).
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const ruta = new URL('../dist/index.html', import.meta.url);
+let html = readFileSync(ruta, 'utf8');
+
+if (!html.includes('rel="manifest"')) {
+  const etiquetas = [
+    '<link rel="manifest" href="/manifest.json" />',
+    '<link rel="apple-touch-icon" href="/apple-touch-icon.png" />',
+    '<meta name="apple-mobile-web-app-capable" content="yes" />',
+    '<meta name="mobile-web-app-capable" content="yes" />',
+    '<meta name="apple-mobile-web-app-title" content="Billo" />',
+    '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />',
+    '<meta name="theme-color" content="#111114" />',
+  ].join('\n    ');
+  html = html
+    .replace('<html lang="en">', '<html lang="es">')
+    .replace(
+      /<meta name="viewport"[^>]*>/,
+      '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />'
+    )
+    .replace('</head>', `    ${etiquetas}\n  </head>`);
+  writeFileSync(ruta, html);
+}
+console.log('OK dist/index.html listo para instalarse como app web');
