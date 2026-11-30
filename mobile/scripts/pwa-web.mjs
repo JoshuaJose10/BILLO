@@ -16,13 +16,15 @@ if (!html.includes('rel="manifest"')) {
     '<meta name="apple-mobile-web-app-title" content="Billo" />',
     '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />',
     '<meta name="theme-color" content="#111114" />',
+    // iOS acerca la página al enfocar un campo con letra menor a 16 px; así se evita.
+    '<style>input,textarea,select{font-size:16px !important}</style>',
   ].join('\n    ');
   html = html
     .replace('<html lang="en">', '<html lang="es">')
     .replace(/<link rel="icon" href="\/favicon\.ico"\s*\/>/, '')
     .replace(
       /<meta name="viewport"[^>]*>/,
-      '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />'
+      '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />'
     )
     .replace('</head>', `    ${etiquetas}\n  </head>`);
   writeFileSync(ruta, html);
