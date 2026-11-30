@@ -1,5 +1,5 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
+import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -15,6 +15,7 @@ import {
 } from 'react-native';
 
 import Boton from '../components/Boton';
+import SelectorFecha from '../components/SelectorFecha';
 import ChipSelector from '../components/ChipSelector';
 import ChipServicio from '../components/ChipServicio';
 import EstadoPantalla from '../components/EstadoPantalla';
@@ -936,7 +937,7 @@ export default function MembresiaScreen({ navigation, route }) {
 
       {panel === 'fecha' ? (
         <PanelHoja titulo={tituloFecha} onCerrar={() => setPanel(null)}>
-          <DateTimePicker
+          <SelectorFecha
             value={fecha}
             mode="date"
             maximumDate={fechaMaxima}

@@ -1,5 +1,5 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
+import { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -16,6 +16,7 @@ import {
 } from 'react-native';
 
 import Boton from '../components/Boton';
+import SelectorFecha from '../components/SelectorFecha';
 import BotonMicrofono from '../components/BotonMicrofono';
 import ChipCategoria from '../components/ChipCategoria';
 import ChipSelector from '../components/ChipSelector';
@@ -819,7 +820,7 @@ export default function NuevoGastoScreen({ navigation, route }) {
 
       {panel === 'fecha' ? (
         <PanelHoja titulo={`Fecha del ${nombreTipo}`} onCerrar={() => setPanel(null)}>
-          <DateTimePicker
+          <SelectorFecha
             value={fecha}
             mode="date"
             display="inline"
