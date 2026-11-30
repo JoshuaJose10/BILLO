@@ -9,6 +9,7 @@ let html = readFileSync(ruta, 'utf8');
 if (!html.includes('rel="manifest"')) {
   const etiquetas = [
     '<link rel="manifest" href="/manifest.json" />',
+    '<link rel="icon" type="image/png" href="/favicon.png" />',
     '<link rel="apple-touch-icon" href="/apple-touch-icon.png" />',
     '<meta name="apple-mobile-web-app-capable" content="yes" />',
     '<meta name="mobile-web-app-capable" content="yes" />',
@@ -18,6 +19,7 @@ if (!html.includes('rel="manifest"')) {
   ].join('\n    ');
   html = html
     .replace('<html lang="en">', '<html lang="es">')
+    .replace(/<link rel="icon" href="\/favicon\.ico"\s*\/>/, '')
     .replace(
       /<meta name="viewport"[^>]*>/,
       '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />'

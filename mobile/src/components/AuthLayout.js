@@ -70,7 +70,12 @@ export default function AuthLayout({
         automaticallyAdjustKeyboardInsets
         showsVerticalScrollIndicator={false}
       >
-        <Pressable style={styles.contenido} onPress={Keyboard.dismiss} accessible={false}>
+        {/* En web, Keyboard.dismiss desenfoca el campo apenas se toca, así que no se puede escribir. */}
+        <Pressable
+          style={styles.contenido}
+          onPress={Platform.OS === 'web' ? undefined : Keyboard.dismiss}
+          accessible={false}
+        >
           {/* pt-16 px-6, centrado */}
           <View style={[styles.cabecera, { paddingTop: insets.top + 64 }]}>
             {/* w-12 h-12 rounded-2xl bg-surface-container-high/80 border-outline-variant/30
