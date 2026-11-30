@@ -26,10 +26,21 @@ import BannerVisitante, { ALTO_BANNER } from './BannerVisitante';
 const ALTO = 62;
 const MARGEN = 16;
 
-// En la versión web instalada en iPhone el inset inferior (barra de inicio) deja la barra muy alta;
-// se limita para que quede cerca del borde, como en la app nativa.
+// Versión web instalada en iPhone: el inset inferior (barra de inicio) se limita y, si la página
+// no llega hasta el borde de la pantalla (innerHeight menor que screen.height), la barra se baja ese
+// desfase (máx. 44 px; 40 si no se puede medir). En el navegador normal o en la app nativa no cambia nada.
+const desfaseWeb = () => {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') return 0;
+  const instalada =
+    window.navigator?.standalone === true ||
+    window.matchMedia?.('(display-mode: standalone)').matches === true;
+  if (!instalada) return 0;
+  const desfase = Math.round(window.screen.height - window.innerHeight);
+  // Si el sistema no informa el desfase, se usa el medido en un iPhone real con la app instalada.
+  return desfase > 0 ? Math.min(44, desfase) : 40;
+};
 const insetInferior = (insets) =>
-  Platform.OS === 'web' ? Math.min(insets.bottom, 12) : insets.bottom;
+  Platform.OS === 'web' ? Math.min(insets.bottom, 12) - desfaseWeb() : insets.bottom;
 const BORDE = 1;
 const PADDING_BARRA = 8;
 const ICONO_ACTIVO = 18;
