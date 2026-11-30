@@ -2,7 +2,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
 import { Fragment, useCallback, useEffect, useRef } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   Easing,
@@ -25,6 +25,11 @@ import BannerVisitante, { ALTO_BANNER } from './BannerVisitante';
 // botón central de 44 → alto 62. Activa: py-2 + ícono 18 → 34. Inactiva: p-2.5 + ícono 20.
 const ALTO = 62;
 const MARGEN = 16;
+
+// En la versión web instalada en iPhone el inset inferior (barra de inicio) deja la barra muy alta;
+// se limita para que quede cerca del borde, como en la app nativa.
+const insetInferior = (insets) =>
+  Platform.OS === 'web' ? Math.min(insets.bottom, 12) : insets.bottom;
 const BORDE = 1;
 const PADDING_BARRA = 8;
 const ICONO_ACTIVO = 18;
@@ -59,7 +64,7 @@ export function useAlturaNavbar() {
   const insets = useSafeAreaInsets();
   const { visitante } = useAuth();
   const banner = visitante ? ALTO_BANNER + SEPARACION_BANNER : 0;
-  return ALTO + MARGEN + insets.bottom + banner;
+  return ALTO + MARGEN + insetInferior(insets) + banner;
 }
 
 // Alto (desde arriba) del centro del + en una capa de `alto` px sin safe area: la maqueta del
@@ -198,7 +203,7 @@ export default function NavbarFlotante({ state, descriptors, navigation, accionC
       <AbanicoAcciones {...abanico} />
       <View
         pointerEvents="box-none"
-        style={[styles.contenedor, { bottom: MARGEN + insets.bottom }]}
+        style={[styles.contenedor, { bottom: MARGEN + insetInferior(insets) }]}
       >
         {visitante ? (
           <View style={styles.banner}>
