@@ -17,7 +17,10 @@ if (!html.includes('rel="manifest"')) {
     '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />',
     '<meta name="theme-color" content="#111114" />',
     // iOS acerca la página al enfocar un campo con letra menor a 16 px; así se evita.
-    '<style>input,textarea,select{font-size:16px !important}</style>',
+    '<style>input,textarea,select{font-size:16px !important}',
+    // En iOS instalada, height:100% deja una franja abajo; fijar el contenedor cubre toda la pantalla.
+    'html,body{height:100%;background:#111114}',
+    '#root{position:fixed;top:0;left:0;right:0;bottom:0;height:auto}</style>',
   ].join('\n    ');
   html = html
     .replace('<html lang="en">', '<html lang="es">')
