@@ -45,6 +45,7 @@
     "android": "expo start --go --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
+    "build:web": "expo export -p web && node scripts/pwa-web.mjs",
     "lint": "expo lint .",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"src/**/*.test.mjs\"",
     "check:sdk": "expo install --check",
